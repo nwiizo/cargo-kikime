@@ -1,0 +1,23 @@
+[package]
+name = "cargo-kikime"
+version = "0.1.0"
+edition = "2024"
+description = "Find bugs that changes to your Rust tests stop catching"
+repository = "https://github.com/nwiizo/cargo-kikime"
+publish = false
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+proc-macro2 = { version = "1", features = ["span-locations"] }
+roxmltree = "0.21"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+syn = { version = "2", features = ["full", "visit"] }
+tempfile = "3"
+thiserror = "2"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
